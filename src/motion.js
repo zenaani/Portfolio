@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { EIGNA_MUD_GRANULES } from "./components/Projects.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -144,11 +145,10 @@ export function initScrollAnimations(lenis) {
     if (flat) {
       gsap.fromTo(
         flat,
-        { opacity: 0, scale: 0.95 },
+        { opacity: 0 },
         {
           opacity: 1,
-          scale: 1,
-          duration: 1,
+          duration: 0.8,
           ease: "power2.out",
           scrollTrigger: {
             trigger: eigna,
@@ -157,6 +157,59 @@ export function initScrollAnimations(lenis) {
           },
         }
       );
+
+      const rearWheel = flat.querySelector(".eigna-rear-wheel");
+      const sprayGrains = Array.from(flat.querySelectorAll(".eigna-mud-grain"));
+      const applyWheelAndSpray = (progress) => {
+        const p = gsap.utils.clamp(0, 1, progress);
+        if (rearWheel) {
+          gsap.set(rearWheel, { rotation: 540 * p });
+        }
+        if (sprayGrains.length) {
+          const active = p <= 0.005 ? 0 : gsap.utils.clamp(0, 1, p / 0.03) * gsap.utils.clamp(0, 1, (1 - p) / 0.04);
+          const cycles = 8.5;
+          sprayGrains.forEach((el, idx) => {
+            const g = EIGNA_MUD_GRANULES[idx];
+            if (!g) return;
+            const t = (p * cycles + g.phase) % 1;
+            const x = g.x0 - g.vx * t;
+            const y = g.y0 - g.vy * t + g.grav * t * t;
+            const rot = g.rot0 + g.spin * t;
+            const s = g.scale * (1 - 0.38 * t);
+            const alphaIn = Math.min(1, t / 0.08);
+            const alphaOut = Math.max(0, Math.min(1, (1 - t) / 0.35));
+            const opacity = active * g.maxOpacity * alphaIn * alphaOut;
+            el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)}) scale(${s.toFixed(2)})`);
+            el.setAttribute("opacity", opacity.toFixed(3));
+          });
+        }
+      };
+
+      if (rearWheel || sprayGrains.length) {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reducedMotion) {
+          applyWheelAndSpray(0);
+        } else {
+          const state = { p: 0 };
+          applyWheelAndSpray(0);
+          gsap.to(state, {
+            p: 1,
+            ease: "none",
+            onUpdate: () => applyWheelAndSpray(state.p),
+            scrollTrigger: {
+              trigger: eigna,
+              start: "top 90%",
+              end: "bottom 15%",
+              scrub: 0.15,
+              invalidateOnRefresh: true,
+              onRefresh: (self) => {
+                state.p = self.progress;
+                applyWheelAndSpray(self.progress);
+              },
+            },
+          });
+        }
+      }
     }
 
     if (repair) {
@@ -193,6 +246,120 @@ export function initScrollAnimations(lenis) {
           },
         }
       );
+    }
+
+    const gauge = eigna.querySelector(".eigna-gauge");
+    if (gauge) {
+      const speedNeedle = gauge.querySelector(".eigna-speed-needle");
+      const rpmNeedle = gauge.querySelector(".eigna-rpm-needle");
+      const speedValue = gauge.querySelector(".eigna-speed-value");
+      const rpmValue = gauge.querySelector(".eigna-rpm-value");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const applyGauge = (progress) => {
+        const p = gsap.utils.clamp(0, 1, progress);
+        if (speedNeedle) {
+          speedNeedle.setAttribute("transform", `rotate(${(-235.5 * (1 - p)).toFixed(2)} 96 103)`);
+        }
+        if (rpmNeedle) {
+          rpmNeedle.setAttribute("transform", `rotate(${(-168.75 * (1 - p)).toFixed(2)} 274 103)`);
+        }
+        if (speedValue) {
+          speedValue.textContent = String(Math.round(157 * p));
+        }
+        if (rpmValue) {
+          const rpm = Math.round((7500 * p) / 10) * 10;
+          rpmValue.textContent = rpm.toLocaleString("en-US");
+        }
+      };
+
+      if (reducedMotion) {
+        applyGauge(1);
+      } else {
+        const state = { p: 0 };
+        applyGauge(0);
+        gsap.to(state, {
+          p: 1,
+          ease: "none",
+          onUpdate: () => applyGauge(state.p),
+          scrollTrigger: {
+            trigger: gauge,
+            start: "top 92%",
+            end: "top 22%",
+            scrub: 0.25,
+            invalidateOnRefresh: true,
+            onRefresh: (self) => {
+              state.p = self.progress;
+              applyGauge(self.progress);
+            },
+          },
+        });
+      }
+    }
+
+    const torque = eigna.querySelector(".eigna-torque");
+    if (torque) {
+      const curvePath = torque.querySelector(".eigna-torque-curve");
+      const clipRect = torque.querySelector(".eigna-torque-clip-rect");
+      const dropLine = torque.querySelector(".eigna-torque-drop");
+      const peakGroup = torque.querySelector(".eigna-torque-peak");
+      const tracer = torque.querySelector(".eigna-torque-tracer");
+      const torqueValue = torque.querySelector(".eigna-torque-value");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const totalLen = curvePath ? curvePath.getTotalLength() : 0;
+
+      const applyTorque = (progress) => {
+        const p = gsap.utils.clamp(0, 1, progress);
+        if (curvePath) {
+          curvePath.style.strokeDashoffset = (1 - p).toFixed(4);
+        }
+        if (curvePath && totalLen > 0) {
+          const pt = curvePath.getPointAtLength(p * totalLen);
+          if (clipRect) {
+            clipRect.setAttribute("width", Math.max(0, pt.x - 34).toFixed(2));
+          }
+          if (tracer) {
+            const tracerAlpha = p > 0.01 && p < 0.96 ? gsap.utils.clamp(0, 1, (0.96 - p) / 0.1) : 0;
+            tracer.setAttribute("cx", pt.x.toFixed(2));
+            tracer.setAttribute("cy", pt.y.toFixed(2));
+            tracer.setAttribute("opacity", tracerAlpha.toFixed(3));
+          }
+        }
+        const peakAlpha = gsap.utils.clamp(0, 1, (p - 0.63) / 0.14);
+        if (peakGroup) {
+          peakGroup.setAttribute("opacity", peakAlpha.toFixed(3));
+        }
+        if (dropLine) {
+          dropLine.setAttribute("opacity", (0.7 * peakAlpha).toFixed(3));
+        }
+        if (torqueValue) {
+          const nm = 27.5 * Math.min(1, p / 0.67);
+          torqueValue.textContent = nm.toFixed(1);
+        }
+      };
+
+      if (reducedMotion) {
+        applyTorque(1);
+      } else {
+        const state = { p: 0 };
+        applyTorque(0);
+        gsap.to(state, {
+          p: 1,
+          ease: "none",
+          onUpdate: () => applyTorque(state.p),
+          scrollTrigger: {
+            trigger: torque,
+            start: "top 92%",
+            end: "top 22%",
+            scrub: 0.25,
+            invalidateOnRefresh: true,
+            onRefresh: (self) => {
+              state.p = self.progress;
+              applyTorque(self.progress);
+            },
+          },
+        });
+      }
     }
   }
 
@@ -240,7 +407,7 @@ export function initScrollAnimations(lenis) {
     }
   }
 
-  // 8. Project 03: MealOPS Dynamic Wallet Counter
+  // 8. Project 03: PicMyBus Live Distance Telemetry
   const mesa = document.getElementById("mesa");
   if (mesa) {
     const amountSpan = mesa.querySelector(".mesa-wallet-amount span");
@@ -253,13 +420,13 @@ export function initScrollAnimations(lenis) {
       once: true,
       onEnter: () => {
         if (amountSpan) {
-          const counter = { val: 50000 };
+          const counter = { val: 14.8 };
           gsap.to(counter, {
-            val: 49760,
+            val: 3.2,
             duration: 1.6,
             ease: "power2.out",
             onUpdate: () => {
-              amountSpan.textContent = `₹${Math.round(counter.val).toLocaleString("en-IN")}`;
+              amountSpan.textContent = `${counter.val.toFixed(1)} km`;
             },
           });
         }
