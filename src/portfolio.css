@@ -142,4 +142,370 @@
   }
 }
 
+/* Capabilities: scattered tech stack logos inside the enclosed orange thread */
+.capability-stack {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.capability-stack-item {
+  position: absolute;
+  left: var(--stack-x);
+  top: var(--stack-y);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.capability-stack-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ivory);
+  opacity: var(--stack-opacity, 0.85);
+  transform: rotate(var(--stack-tilt, 0deg)) scale(var(--stack-scale, 1));
+  transition: color var(--interaction) ease, opacity var(--interaction) ease, transform var(--interaction) var(--ease-physical);
+  user-select: none;
+}
+
+.capability-stack-item:hover .capability-stack-badge {
+  color: var(--signal);
+  opacity: 1;
+  transform: rotate(0deg) scale(calc(var(--stack-scale, 1) * 1.12));
+}
+
+.capability-stack-icon {
+  width: clamp(1.85rem, 3.1vw, 3.1rem);
+  height: clamp(1.85rem, 3.1vw, 3.1rem);
+  display: block;
+}
+
+.capability-stack-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.5rem, 0.62vw, 0.65rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color var(--interaction) ease;
+}
+
+.capability-stack-item:hover .capability-stack-label {
+  color: var(--ivory);
+}
+
+@media (max-width: 700px) {
+  .capability-stack-item {
+    left: var(--stack-mx);
+    top: var(--stack-my);
+  }
+
+  .capability-stack-badge {
+    transform: rotate(var(--stack-tilt, 0deg)) scale(calc(var(--stack-scale, 1) * 0.9));
+  }
+
+  .capability-stack-icon {
+    width: clamp(1.25rem, 5.5vw, 1.65rem);
+    height: clamp(1.25rem, 5.5vw, 1.65rem);
+  }
+
+  .capability-stack-label {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .capability-stack-item {
+    left: 50%;
+  }
+
+  .capability-stack-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capability-stack-badge,
+  .capability-stack-label {
+    transition: none;
+  }
+}
+
+/* PicMyBus: Source -> Destination live route tracking card */
+.mesa-wallet {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(8px, 0.7vw, 12px);
+  padding: clamp(11px, 1vw, 16px) clamp(13px, 1.3vw, 20px);
+}
+
+.mesa-track-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: clamp(7.5px, 0.65vw, 10px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mesa-track-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--world-bg);
+  opacity: 0.92;
+  white-space: nowrap;
+}
+
+.mesa-track-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  flex-shrink: 0;
+}
+
+.mesa-track-eta {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+.mesa-track-dist {
+  color: var(--world-bg);
+  font-weight: 600;
+}
+
+.mesa-track-route {
+  display: grid;
+  grid-template-columns: auto minmax(44px, 1fr) auto;
+  align-items: center;
+  gap: clamp(10px, 1vw, 16px);
+}
+
+.mesa-track-point {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mesa-track-dest {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.mesa-track-code {
+  font-size: clamp(11px, 1.05vw, 16px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.mesa-track-time {
+  font-size: clamp(7px, 0.62vw, 9.5px);
+  letter-spacing: 0.05em;
+  opacity: 0.58;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mesa-track-bar {
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.mesa-track-rail {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--world-bg) 32%, transparent) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+.mesa-track-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--track-progress, 0.74) * 100%);
+  background: var(--signal);
+  border-radius: 999px;
+}
+
+.mesa-track-node {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.mesa-track-node-origin {
+  left: 0%;
+  width: 6px;
+  height: 6px;
+  background: var(--signal);
+}
+
+.mesa-track-node-stop {
+  width: 4px;
+  height: 4px;
+  background: var(--world-fg);
+  border: 1px solid color-mix(in srgb, var(--world-bg) 55%, transparent);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.mesa-track-node-stop.is-passed {
+  border-color: var(--signal);
+  background: var(--signal);
+}
+
+.mesa-track-node-dest {
+  left: 100%;
+  width: 7px;
+  height: 7px;
+  background: var(--world-fg);
+  border: 1.5px solid var(--world-bg);
+}
+
+.mesa-track-beacon {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--track-progress, 0.74) * 100%);
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.mesa-track-beacon-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--signal);
+  opacity: 0.75;
+}
+
+.mesa-track-beacon-core {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 2px var(--world-fg);
+}
+
+@keyframes mesa-beacon-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+  70%,
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes mesa-dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 59, 18, 0.55);
+  }
+  65% {
+    box-shadow: 0 0 0 5px rgba(255, 59, 18, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mesa-track-beacon-ring {
+    animation: mesa-beacon-pulse 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .mesa-track-pulse {
+    animation: mesa-dot-pulse 2.1s ease-out infinite;
+  }
+  .mesa-map-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mesa-beacon-pulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .mesa-map > svg {
+    transform-origin: 50%;
+    animation: 8s ease-in-out -2s infinite paused meal-drift;
+  }
+}
+
+.mesa-map {
+  z-index: 21;
+  width: 19%;
+  top: 6.5%;
+  left: 43%;
+  rotate: -2deg;
+}
+
+.mesa-map[data-thread-reached] .mesa-delivery-status {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (min-width: 701px) and (max-width: 1199px) {
+  .mesa-map {
+    width: 16%;
+    top: 17%;
+    left: 45%;
+  }
+  .mesa-wallet {
+    top: 24%;
+    gap: clamp(5px, 0.55vw, 9px);
+    padding: clamp(8px, 0.85vw, 13px) clamp(10px, 1.1vw, 16px);
+  }
+  .mesa-track-bar {
+    height: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .mesa-plate {
+    width: 50%;
+    top: 24.5%;
+    left: 2%;
+  }
+  .mesa-map {
+    width: 41%;
+    top: 16.5%;
+    left: 55.5%;
+  }
+  .mesa-wallet {
+    gap: 6px;
+    padding: 10px 14px;
+  }
+  .mesa-track-head {
+    font-size: 8.5px;
+  }
+  .mesa-track-code {
+    font-size: 12px;
+  }
+  .mesa-track-time {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesa-track-node-stop {
+    transition: none;
+  }
+}
+
+
+
 

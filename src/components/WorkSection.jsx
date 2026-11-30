@@ -1,4 +1,18 @@
-import React from "react";
+import { FaAndroid, FaDocker, FaGitAlt, FaJava, FaReact } from "react-icons/fa";
+import { SiFirebase, SiJetpackcompose, SiKotlin, SiPostgresql, SiSpringboot } from "react-icons/si";
+
+const CAPABILITY_STACK_LOGOS = [
+  { id: "android", label: "Android", Icon: FaAndroid, x: "36%", y: "21%", mx: "41%", my: "14%", tilt: "-14deg", scale: 1.15, opacity: 0.9 },
+  { id: "springboot", label: "Spring Boot", Icon: SiSpringboot, x: "64%", y: "22%", mx: "59%", my: "22%", tilt: "11deg", scale: 1.08, opacity: 0.9 },
+  { id: "kotlin", label: "Kotlin", Icon: SiKotlin, x: "23%", y: "39%", mx: "42%", my: "30%", tilt: "17deg", scale: 0.92, opacity: 0.82 },
+  { id: "java", label: "Java", Icon: FaJava, x: "75%", y: "39%", mx: "58%", my: "38%", tilt: "-12deg", scale: 1.12, opacity: 0.86 },
+  { id: "compose", label: "Compose", Icon: SiJetpackcompose, x: "45%", y: "45%", mx: "41%", my: "46%", tilt: "-8deg", scale: 1.04, opacity: 0.86 },
+  { id: "postgresql", label: "PostgreSQL", Icon: SiPostgresql, x: "57%", y: "60%", mx: "59%", my: "54%", tilt: "13deg", scale: 1.06, opacity: 0.84 },
+  { id: "firebase", label: "Firebase", Icon: SiFirebase, x: "25%", y: "61%", mx: "41%", my: "62%", tilt: "-17deg", scale: 0.98, opacity: 0.82 },
+  { id: "react", label: "React", Icon: FaReact, x: "76%", y: "60%", mx: "58%", my: "70%", tilt: "19deg", scale: 1.02, opacity: 0.82 },
+  { id: "docker", label: "Docker", Icon: FaDocker, x: "37%", y: "78%", mx: "42%", my: "78%", tilt: "9deg", scale: 1.08, opacity: 0.8 },
+  { id: "git", label: "Git", Icon: FaGitAlt, x: "63%", y: "77%", mx: "58%", my: "86%", tilt: "-15deg", scale: 0.95, opacity: 0.8 },
+];
 
 export default function WorkSection() {
   return (
@@ -171,6 +185,33 @@ export default function WorkSection() {
           <svg className="capability-junction capability-merge" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
             <circle cx="5" cy="5" r="4" />
           </svg>
+
+          <div className="capability-stack" role="list" aria-label="Core Android and Backend technologies">
+            {CAPABILITY_STACK_LOGOS.map(({ id, label, Icon, x, y, mx, my, tilt, scale, opacity }) => (
+              <div
+                key={id}
+                role="listitem"
+                className="capability-stack-item"
+                style={{
+                  "--stack-x": x,
+                  "--stack-y": y,
+                  "--stack-mx": mx,
+                  "--stack-my": my,
+                  "--stack-tilt": tilt,
+                  "--stack-scale": scale,
+                  "--stack-opacity": opacity,
+                }}
+                aria-label={label}
+              >
+                <div className="capability-stack-motion">
+                  <div className="capability-stack-badge">
+                    <Icon className="capability-stack-icon" aria-hidden="true" />
+                    <span className="capability-stack-label">{label}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </section>

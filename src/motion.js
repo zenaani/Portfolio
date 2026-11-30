@@ -407,45 +407,49 @@ export function initScrollAnimations(lenis) {
     }
   }
 
-  // 8. Project 03: PicMyBus Live Distance Telemetry
+  // 8. Project 03: PicMyBus Live Route Tracking Telemetry
   const mesa = document.getElementById("mesa");
   if (mesa) {
-    const amountSpan = mesa.querySelector(".mesa-wallet-amount span");
-    const debitSpan = mesa.querySelector(".mesa-wallet-debit");
-    const paidBadge = mesa.querySelector(".mesa-paid-check");
+    const tracker = mesa.querySelector(".mesa-wallet");
+    const distSpan = mesa.querySelector(".mesa-track-dist");
+    const stopNodes = Array.from(mesa.querySelectorAll(".mesa-track-node-stop[data-stop]"));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    ScrollTrigger.create({
-      trigger: mesa,
-      start: "top 50%",
-      once: true,
-      onEnter: () => {
-        if (amountSpan) {
-          const counter = { val: 14.8 };
-          gsap.to(counter, {
-            val: 3.2,
-            duration: 1.6,
-            ease: "power2.out",
-            onUpdate: () => {
-              amountSpan.textContent = `${counter.val.toFixed(1)} km`;
-            },
-          });
-        }
-        if (debitSpan) {
-          gsap.fromTo(
-            debitSpan,
-            { opacity: 0, y: -8 },
-            { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }
-          );
-        }
-        if (paidBadge) {
-          gsap.fromTo(
-            paidBadge,
-            { opacity: 0, scale: 0.7 },
-            { opacity: 1, scale: 1, duration: 0.5, delay: 0.8, ease: "back.out(2)" }
-          );
-        }
-      },
-    });
+    const applyTrackerState = (progress, km) => {
+      if (tracker) {
+        tracker.style.setProperty("--track-progress", progress.toFixed(4));
+      }
+      if (distSpan) {
+        distSpan.textContent = `${km.toFixed(1)} km`;
+      }
+      stopNodes.forEach((node) => {
+        const threshold = Number(node.dataset.stop || 0);
+        node.classList.toggle("is-passed", progress >= threshold);
+      });
+    };
+
+    if (tracker) {
+      if (reducedMotion) {
+        applyTrackerState(0.74, 3.2);
+      } else {
+        applyTrackerState(0.18, 14.8);
+        ScrollTrigger.create({
+          trigger: mesa,
+          start: "top 55%",
+          once: true,
+          onEnter: () => {
+            const state = { progress: 0.18, km: 14.8 };
+            gsap.to(state, {
+              progress: 0.74,
+              km: 3.2,
+              duration: 1.8,
+              ease: "power2.out",
+              onUpdate: () => applyTrackerState(state.progress, state.km),
+            });
+          },
+        });
+      }
+    }
   }
 
   // 9. Project 04: Papertrail Scan Beam & Invoice Extraction
@@ -616,6 +620,37 @@ export function initScrollAnimations(lenis) {
           },
         }
       );
+    }
+  }
+
+  // 13. Capabilities Scattered Stack Logos Reveal
+  const capabilityOrbit = document.querySelector(".capability-orbit");
+  if (capabilityOrbit) {
+    const stackMotions = capabilityOrbit.querySelectorAll(".capability-stack-motion");
+    if (stackMotions.length) {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) {
+        gsap.set(stackMotions, { opacity: 1, y: 0, scale: 1, filter: "none" });
+      } else {
+        gsap.fromTo(
+          stackMotions,
+          { opacity: 0, y: 18, scale: 0.82, filter: "blur(6px)" },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 0.7,
+            stagger: 0.055,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: capabilityOrbit,
+              start: "top 80%",
+              once: true,
+            },
+          }
+        );
+      }
     }
   }
 
