@@ -37,7 +37,7 @@
 
 @keyframes signatureDraw {
   0% {
-    stroke-dashoffset: 2500;
+    stroke-dashoffset: 1.02;
     opacity: 0;
   }
   10% {
@@ -50,13 +50,57 @@
 }
 
 .loader-signature path {
-  stroke-dasharray: 2500;
-  stroke-dashoffset: 2500;
-  animation: signatureDraw 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  vector-effect: none;
+  shape-rendering: geometricPrecision;
+  stroke-width: 1.6;
+  stroke-dasharray: 1.02;
+  stroke-dashoffset: 1.02;
+  animation: signatureDraw 1.04s cubic-bezier(0.37, 0, 0.25, 1) both;
+}
+
+@media (min-width: 1800px) {
+  .loader-signature path {
+    stroke-width: 1.25;
+  }
+}
+
+@media (max-width: 820px) {
+  .loader-signature path {
+    stroke-width: 2.6;
+  }
+}
+
+@media (max-width: 600px) {
+  .loader-signature path {
+    stroke-width: 4.5;
+  }
+}
+
+.loader-signature .loader-z-bar {
+  animation-duration: 0.28s;
+  animation-delay: 0.24s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.loader-signature .loader-i-dot {
+  animation-duration: 0.16s;
+  animation-delay: 0.88s;
+}
+
+.loader-signature .loader-surname {
+  animation-duration: 0.48s;
+  animation-delay: 0.9s;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.45, 1);
+}
+
+.loader-signature .loader-surname-tail {
+  animation-duration: 0.56s;
+  animation-delay: 1.34s;
+  animation-timing-function: cubic-bezier(0.32, 0, 0.22, 1);
 }
 
 .loader-pen {
-  opacity: 1;
+  opacity: 0;
 }
 
 /* Ensure custom cursor shows on pointer fine */
@@ -501,6 +545,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .loader-signature path {
+    animation-delay: 0s;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
   .mesa-track-node-stop {
     transition: none;
   }
