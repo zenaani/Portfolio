@@ -122,6 +122,37 @@
   color: var(--signal);
 }
 
+/* Redline Garage: layer bike above thread (z-index: 18) and below title/cards (20/21) */
+.eigna-flat {
+  z-index: 19;
+}
+
+.world-eigna .eigna-garage-title {
+  z-index: 20;
+  top: 73%;
+  left: 3%;
+  right: auto;
+  font-size: 11.4vw;
+  line-height: 0.82;
+  text-align: left;
+  pointer-events: none;
+}
+
+@media (min-width: 701px) {
+  .eigna-book {
+    left: 52.5%;
+  }
+}
+
+@media (max-width: 700px) {
+  .world-eigna .eigna-garage-title {
+    left: 5%;
+    right: auto;
+    top: calc(var(--eigna-repair-top) + var(--world-unit) * 8);
+    font-size: calc(var(--world-unit) * 20);
+  }
+}
+
 /* Redline Garage: interchange Dual Gauge (left/middle) and Torque Curve (right) */
 .eigna-gauge {
   z-index: 21;
@@ -552,6 +583,131 @@
   }
   .mesa-track-node-stop {
     transition: none;
+  }
+  .mesa-schedule-dot {
+    animation: none;
+  }
+}
+
+/* PicMyBus: Live Arrival Schedule replacement inside .mesa-dashboard */
+.mesa-dashboard {
+  pointer-events: auto;
+  border-top: 1px solid color-mix(in srgb, var(--world-fg) 80%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--world-fg) 80%, transparent);
+}
+
+.mesa-schedule {
+  display: flex;
+  flex-direction: column;
+}
+
+.mesa-schedule-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: clamp(5px, 0.55vw, 8px) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--world-fg) 45%, transparent);
+  font-size: clamp(7.5px, 0.72vw, 11px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mesa-dashboard .mesa-schedule-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.mesa-dashboard .mesa-schedule-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  flex-shrink: 0;
+  animation: mesa-dot-pulse 2.1s ease-out infinite;
+}
+
+.mesa-dashboard .mesa-schedule-hub {
+  font-size: inherit;
+  opacity: 0.58;
+}
+
+.mesa-schedule-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mesa-schedule-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(8px, 0.8vw, 14px);
+  width: 100%;
+  padding: clamp(5px, 0.48vw, 7px) 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--world-fg) 14%, transparent);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(8px, 0.8vw, 12px);
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.58;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.mesa-schedule-row:last-child {
+  border-bottom: 0;
+}
+
+.mesa-schedule-row:hover,
+.mesa-schedule-row:focus-visible,
+.mesa-schedule-row.is-active {
+  opacity: 1;
+}
+
+.mesa-dashboard .mesa-schedule-row span {
+  font-size: inherit;
+}
+
+.mesa-dashboard .mesa-schedule-code {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.mesa-dashboard .mesa-schedule-route {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mesa-dashboard .mesa-schedule-eta {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.mesa-schedule-row.is-active .mesa-schedule-eta {
+  color: var(--signal);
+}
+
+@media (max-width: 700px) {
+  .mesa-schedule-head {
+    font-size: 8.5px;
+    padding: 5px 0;
+  }
+
+  .mesa-schedule-row {
+    font-size: 9.5px;
+    gap: 8px;
+    padding: 5px 0;
   }
 }
 
