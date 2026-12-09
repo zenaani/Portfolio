@@ -255,7 +255,7 @@ export default function Contact() {
           <noscript>
             <a
               className="contact-pull interaction-link"
-              href="mailto:zenaanisuresh@gmail.com"
+              href="mailto:zenaani@gmail.com"
             >
               LET'S BUILD.{" "}
               <span className="contact-arrow interaction-arrow" aria-hidden="true">
@@ -317,6 +317,32 @@ export default function Contact() {
         </div>
       </div>
       <div className="contact-bottom">
+        <div className="contact-links" aria-label="Direct contact links">
+          <a className="interaction-underline" href="mailto:zenaani@gmail.com" data-cursor="MAIL">
+            zenaani@gmail.com
+          </a>
+          <a className="interaction-underline" href="tel:+917034774668" data-cursor="CALL">
+            +91 7034774668
+          </a>
+          <a
+            className="interaction-underline"
+            href="https://www.linkedin.com/in/zenaani"
+            target="_blank"
+            rel="noreferrer"
+            data-cursor="OPEN"
+          >
+            LINKEDIN
+          </a>
+          <a
+            className="interaction-underline"
+            href="https://github.com/zenaani"
+            target="_blank"
+            rel="noreferrer"
+            data-cursor="OPEN"
+          >
+            GITHUB
+          </a>
+        </div>
         <a
           className="contact-top interaction-link"
           href="#main-content"

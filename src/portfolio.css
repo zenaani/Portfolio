@@ -711,6 +711,252 @@
   }
 }
 
+/* Resume Credentials & Contact Links */
+.about-story .about-stage {
+  height: auto;
+  min-height: var(--about-height, 100svh);
+}
+
+.about-credentials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 28px;
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--world-fg) 14%, transparent);
+}
+
+.about-credentials > div {
+  margin: 0;
+}
+
+.about-credentials dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--world-fg) 56%, transparent);
+  margin: 0 0 5px;
+}
+
+.about-credentials dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--world-fg) 90%, transparent);
+}
+
+.about-credentials dd + dd {
+  margin-top: 2px;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--world-fg) 68%, transparent);
+}
+
+@media (max-width: 700px) {
+  .about-credentials {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 18px;
+    padding-top: 14px;
+  }
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 22px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+}
+
+.contact-links a,
+.contact-links span {
+  color: color-mix(in srgb, var(--world-fg) 80%, transparent);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.contact-links a:hover {
+  color: var(--signal);
+}
+
+/* Projects 04–06 Custom Typography & Reveal Overrides */
+.world-scribe .world-title {
+  font-size: 11.2vw;
+  top: 38%;
+}
+
+.scribe-generated-line > text {
+  clip-path: none;
+}
+
+.scribe-document-footer {
+  opacity: 1;
+}
+
+.creditflow-world .credit-assessment dd {
+  font-size: clamp(12px, 1.32vw, 22px);
+}
+
+.creditflow-world .credit-assessment small {
+  font-size: .72em;
+}
+
+.creditflow-world .credit-outcome > strong {
+  font-size: clamp(22px, 3.8vw, 56px);
+  letter-spacing: -0.04em;
+}
+
+@media (min-width: 701px) and (max-width: 1199px) {
+  .creditflow-world .credit-application {
+    top: 15.2%;
+  }
+
+  .creditflow-world .credit-assessment {
+    top: 23.4%;
+  }
+
+  .creditflow-world .credit-assessment dd {
+    font-size: 1.32vw;
+  }
+}
+
+@media (max-width: 700px) {
+  .world-scribe .world-title {
+    font-size: calc(var(--world-unit) * 11.4);
+    top: 39%;
+  }
+
+  .creditflow-world .credit-outcome > strong {
+    font-size: clamp(22px, calc(var(--world-unit) * 8.5), 40px);
+  }
+}
+
+/* MOCI Qatar (#papertrail) Single Technical Paper + App Component Positioning */
+.papertrail-scan .scan-paper-acme {
+  z-index: 21;
+  width: 17.5%;
+  top: 40%;
+  left: 2.2%;
+}
+
+.papertrail-scan .scan-paper-river {
+  z-index: 22;
+  width: 18%;
+  top: 44%;
+  left: 17.2%;
+  transform: rotate(-5deg);
+}
+
+.papertrail-scan .scan-paper-main {
+  z-index: 23;
+  width: 28%;
+  top: 35%;
+  left: 33.5%;
+  transform: rotate(6deg);
+}
+
+.papertrail-scan .scan-paper-front {
+  z-index: 19;
+  width: 16%;
+  top: 46%;
+  left: -10.5%;
+  transform: rotate(-18deg);
+}
+
+.papertrail-scan .scan-extracted {
+  width: 20.5%;
+  left: 63.5%;
+}
+
+.papertrail-scan .scan-extracted dd {
+  font-size: clamp(13px, 1.15vw, 18px);
+  padding-right: 0.9vw;
+}
+
+.papertrail-scan .scan-paper-rejected {
+  opacity: 0.88;
+  width: 15.5%;
+  top: 44%;
+  right: -1.5%;
+  transform: rotate(-7deg);
+}
+
+@media (min-width: 701px) and (max-width: 960px) {
+  .papertrail-scan .scan-extracted {
+    top: 39%;
+    width: 24%;
+    left: 60%;
+  }
+}
+
+@media (max-width: 700px) {
+  .papertrail-scan .scan-paper-acme {
+    width: 34%;
+    top: 31%;
+    left: 5%;
+  }
+
+  .papertrail-scan .scan-paper-river {
+    width: 42%;
+    top: 33%;
+    left: 14%;
+  }
+
+  .papertrail-scan .scan-paper-main {
+    width: 60%;
+    top: 26%;
+    left: 31%;
+    transform: rotate(6deg);
+  }
+
+  .papertrail-scan .scan-extracted {
+    width: 62%;
+    left: 6%;
+  }
+
+  .papertrail-scan .scan-paper-rejected {
+    opacity: 0.92;
+    width: 24%;
+    top: 60%;
+    right: 3%;
+  }
+}
+
+/* Qatar in Davos (#scribe) Component Sizing & Clearances */
+.world-scribe .scribe-request {
+  width: 19.5%;
+  top: 58%;
+  left: 73%;
+}
+
+.world-scribe .scribe-reply {
+  width: 19.5%;
+  top: 76%;
+  left: 52.5%;
+}
+
+@media (max-width: 700px) {
+  .world-scribe .scribe-request {
+    width: 46%;
+    top: 78%;
+    left: 48%;
+  }
+
+  .world-scribe .scribe-reply {
+    width: 47%;
+    top: 86.5%;
+    left: 5%;
+  }
+}
+
+
+
+
+
 
 
 

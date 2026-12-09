@@ -38,8 +38,8 @@ export default function Hero() {
         <div className="hero-footer">
           <div className="hero-support">
             <p>
-              Android developer who also writes Spring Boot. I take features from
-              the screen, through the API, down to the database.
+              Android Engineer with 2.5+ years building enterprise Qatar
+              government apps in Kotlin, Jetpack Compose, and MVVM.
             </p>
           </div>
           <a className="scroll-cue" href="#work" data-cursor="FOLLOW">

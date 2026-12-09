@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function About() {
   return (
     <section
@@ -29,14 +27,25 @@ export default function About() {
               </span>
             </h2>
             <p className="about-personal" data-reveal="true">
-              My approach combines thoughtful Android UI, maintainable Kotlin code
-              and reliable backend engineering to build applications that are
-              practical, intuitive and built to evolve.
+              Android Engineer with 2.5+ years of experience building enterprise-grade
+              applications for Qatar government clients using Kotlin, Jetpack Compose,
+              Clean Architecture, Coroutines, and StateFlow—with a focus on performance,
+              maintainability, and reactive UI.
             </p>
           </div>
           <div className="about-signature" data-reveal="true">
             <p className="about-name">ZENAANI SURESH.</p>
             <p className="about-role">Android Developer. Software Engineer.</p>
+            <dl className="about-credentials">
+              <div>
+                <dt>EXPERIENCE</dt>
+                <dd>Appstation (2024 – Present)</dd>
+              </div>
+              <div>
+                <dt>EDUCATION</dt>
+                <dd>B.Tech ECE (2019–2023) · KTU</dd>
+              </div>
+            </dl>
           </div>
         </div>
         <div
